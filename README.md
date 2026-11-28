@@ -10,38 +10,38 @@ bun add github:rprtr258/eslint-rules
 
 ## Usage
 
-Flat config, one rule at a time:
+The package default-exports an ESLint plugin. Register it under the `@rprtr258` key — the key provides the `@rprtr258/` prefix on rule names:
 
 ```ts
-import {commentHygiene} from "@rprtr258/eslint-rules/comment-hygiene";
+import personal from "@rprtr258/eslint-rules";
 
 export default [{
-  plugins: {personal: {rules: {"comment-hygiene": commentHygiene}}},
-  rules: {"personal/comment-hygiene": "error"},
+  plugins: {"@rprtr258": personal},
+  rules: {"@rprtr258/comment-hygiene": "error"},
 }];
 ```
 
 Everything at once:
 
 ```ts
-import * as personal from "@rprtr258/eslint-rules";
+import personal from "@rprtr258/eslint-rules";
 
 export default [{
-  plugins: {personal: {rules: {
-    "comment-hygiene": personal.commentHygiene,
-    "no-boolean-literal-compare": personal.noBooleanLiteralCompare,
-    "no-restating-comments": personal.noRestatingComments,
-    "no-unused-class-members": personal.noUnusedClassMembers,
-    "no-import-cycles": personal.noImportCycles,
-  }}},
+  plugins: {"@rprtr258": personal},
   rules: {
-    "personal/comment-hygiene": "error",
-    "personal/no-boolean-literal-compare": "error",
-    "personal/no-restating-comments": "error",
-    "personal/no-unused-class-members": "error",
-    "personal/no-import-cycles": "error",
+    "@rprtr258/comment-hygiene": "error",
+    "@rprtr258/no-boolean-literal-compare": "error",
+    "@rprtr258/no-restating-comments": "error",
+    "@rprtr258/no-unused-class-members": "error",
+    "@rprtr258/no-import-cycles": "error",
   },
 }];
+```
+
+Individual rules are also importable by subpath when needed (e.g. for custom test setups):
+
+```ts
+import {commentHygiene} from "@rprtr258/eslint-rules/comment-hygiene";
 ```
 
 ## Rules
