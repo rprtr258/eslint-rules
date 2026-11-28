@@ -48,7 +48,7 @@ import {commentHygiene} from "@rprtr258/eslint-rules/comment-hygiene";
 
 | Import | Flags |
 |---|---|
-| `comment-hygiene` | history-narration comments and prose (dead provenance, off-repo labels, resolved-transition wording); also exports `mdParser`, a no-op parser so the rule can run over markdown with `{prose: true}` |
+| `comment-hygiene` | history-narration comments and prose (dead provenance, off-repo labels, resolved-transition wording) plus dead refs after 'see' (paths must resolve on disk, symbols must occur in repo code); also exports `mdParser`, a no-op parser so the rule can run over markdown with `{prose: true}` |
 | `no-boolean-literal-compare` | `x === true` / `x === false` comparisons on exact-boolean values (type-aware); union narrowing stays allowed |
 | `no-restating-comments` | comments that restate the code next to them |
 | `no-unused-class-members` | class methods never referenced anywhere in the repo (repo root = eslint cwd) |
