@@ -11,7 +11,8 @@ export {noRestatingComments} from "./rules/no-restating-comments.ts";
 export {noUnusedClassMembers} from "./rules/no-unused-class-members.ts";
 
 // Consumed as `plugins: {"@rprtr258": personal}`; the plugins key provides the
-// `@rprtr258/` prefix on rule names.
+// `@rprtr258/` prefix on rule names. Markdown rules are NOT here — they carry
+// the `md/` prefix and live in the `@rprtr258/md` plugin (see ./markdown.ts).
 export default {rules: {
   "comment-hygiene": commentHygiene,
   "no-boolean-literal-compare": noBooleanLiteralCompare,

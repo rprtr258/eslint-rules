@@ -9,7 +9,15 @@
     "./no-boolean-literal-compare": "./rules/no-boolean-literal-compare.ts",
     "./no-import-cycles": "./rules/no-import-cycles.ts",
     "./no-restating-comments": "./rules/no-restating-comments.ts",
-    "./no-unused-class-members": "./rules/no-unused-class-members.ts"
+    "./no-unused-class-members": "./rules/no-unused-class-members.ts",
+    "./markdown": "./markdown.ts",
+    "./md/broken-link": "./rules/md/broken-link.ts",
+    "./md/duplicate-heading": "./rules/md/duplicate-heading.ts",
+    "./md/empty-link-url": "./rules/md/empty-link-url.ts",
+    "./md/heading-skip": "./rules/md/heading-skip.ts",
+    "./md/invalid-yaml": "./rules/md/invalid-yaml.ts",
+    "./md/missing-h1": "./rules/md/missing-h1.ts",
+    "./md/unclosed-fence": "./rules/md/unclosed-fence.ts"
   },
   "scripts": {
     "lint": "eslint '**/*.ts'",
@@ -19,11 +27,17 @@
   },
   "dependencies": {
     "@eslint/core": "^1.2.1",
-    "@typescript-eslint/utils": "^8.73.0"
+    "@typescript-eslint/utils": "^8.73.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/bun": "^1.4.2",
+    "@types/mdast": "^4.0.4",
     "eslint": "^10.10.0",
     "jiti": "^2.7.0",
     "typescript-eslint": "^8.69.0"
