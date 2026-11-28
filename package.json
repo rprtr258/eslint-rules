@@ -7,6 +7,7 @@
     ".": "./index.ts",
     "./comment-hygiene": "./rules/comment-hygiene.ts",
     "./no-boolean-literal-compare": "./rules/no-boolean-literal-compare.ts",
+    "./no-import-cycles": "./rules/no-import-cycles.ts",
     "./no-restating-comments": "./rules/no-restating-comments.ts",
     "./no-unused-class-members": "./rules/no-unused-class-members.ts"
   },

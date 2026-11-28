@@ -4,6 +4,7 @@ import tseslint from "typescript-eslint";
 import {commentHygiene, mdParser} from "./rules/comment-hygiene.ts";
 import {noBooleanLiteralCompare} from "./rules/no-boolean-literal-compare.ts";
 import {noRestatingComments} from "./rules/no-restating-comments.ts";
+import {noImportCycles} from "./rules/no-import-cycles.ts";
 import {noUnusedClassMembers} from "./rules/no-unused-class-members.ts";
 
 export default defineConfig([
@@ -30,6 +31,7 @@ export default defineConfig([
       "comment-hygiene": commentHygiene,
       "no-boolean-literal-compare": noBooleanLiteralCompare,
       "no-restating-comments": noRestatingComments,
+      "no-import-cycles": noImportCycles,
     }}},
     rules: {
       "local/no-unused-class-members": "error",
@@ -37,6 +39,7 @@ export default defineConfig([
       "@typescript-eslint/array-type": "error",
       "local/no-boolean-literal-compare": "error",
       "local/no-restating-comments": "error",
+      "local/no-import-cycles": "error",
     },
   },
   {

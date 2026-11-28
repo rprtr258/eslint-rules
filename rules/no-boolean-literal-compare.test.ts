@@ -53,7 +53,7 @@ async function lint(code: string): Promise<LintMessage[]> {
   const fixtureName = `fixture-${fixtureCounter}.ts`;
   writeFileSync(join(dir, fixtureName), code);
   const results = await eslint.lintFiles([fixtureName]);
-  return results[0]!.messages.filter(message => message.ruleId === "local/no-boolean-literal-compare");
+  return results[0].messages.filter(message => message.ruleId === "local/no-boolean-literal-compare");
 }
 
 describe("local/no-boolean-literal-compare", () => {
@@ -73,7 +73,7 @@ describe("local/no-boolean-literal-compare", () => {
     expect(messages.map(hit => hit.suggestions?.[0]?.fix.text)).toEqual([
       "x", "x", "!x", "!x", "x", "!x", "!x", "x",
     ]);
-    expect(messages[0]!.message).toBe("Do not compare against a boolean literal: replace `x === true` with `x`. Explicit comparison is only for narrowing union values.");
+    expect(messages[0].message).toBe("Do not compare against a boolean literal: replace `x === true` with `x`. Explicit comparison is only for narrowing union values.");
   });
 
   test("suggests parentheses around operands that would change precedence under `!`", async () => {

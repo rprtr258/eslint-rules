@@ -62,11 +62,11 @@ export const noRestatingComments: Rule.RuleModule = {
             continue;
 
           const startLine = location.start.line;
-          const before = sourceCode.lines[startLine - 1]!.slice(0, location.start.column).trim();
+          const before = sourceCode.lines[startLine - 1].slice(0, location.start.column).trim();
           if (before !== "")
             continue; // trailing comment on a code line
 
-          if (startLine > 1 && sourceCode.lines[startLine - 2]!.trimStart().startsWith("//"))
+          if (startLine > 1 && sourceCode.lines[startLine - 2].trimStart().startsWith("//"))
             continue; // continuation of a multi-line comment block
 
           const text = comment.value.trim();
@@ -82,7 +82,7 @@ export const noRestatingComments: Rule.RuleModule = {
 
           let line = startLine + 1;
           while (line <= sourceCode.lines.length) {
-            const trimmed = sourceCode.lines[line - 1]!.trim();
+            const trimmed = sourceCode.lines[line - 1].trim();
             if (trimmed === "" || trimmed.startsWith("//")) {
               line += 1;
               continue;
@@ -92,7 +92,7 @@ export const noRestatingComments: Rule.RuleModule = {
           if (line > sourceCode.lines.length)
             continue;
 
-          const parts = codeTokens(sourceCode.lines[line - 1]!);
+          const parts = codeTokens(sourceCode.lines[line - 1]);
           if (content.every((w) => parts.has(w) || parts.has(depluralize(w))))
             context.report({node: comment, messageId: "restating"});
         }

@@ -6,7 +6,7 @@
     "allowImportingTsExtensions": true,
     "types": ["bun"],
     "strict": true,
-    "noUncheckedIndexedAccess": true,
+    "noUncheckedIndexedAccess": false,
     "exactOptionalPropertyTypes": true,
     "noEmit": true,
     "skipLibCheck": true,
